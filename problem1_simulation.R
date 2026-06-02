@@ -1,9 +1,14 @@
 # Instalare pachete dacă lipsesc
-packages <- c("tidyverse", "lubridate", "ggplot2", "patchwork")
+packages <- c("dplyr", "purrr", "tibble", "readr", "lubridate", "ggplot2", "patchwork")
 new_packages <- packages[!(packages %in% installed.packages()[, "Package"])]
-if (length(new_packages)) install.packages(new_packages, repos = "https://cloud.r-project.org")
+if (length(new_packages) > 0) {
+  install.packages(new_packages, repos = "https://cloud.r-project.org", INSTALL_opts = c("--no-lock"))
+}
 
-library(tidyverse)
+library(dplyr)
+library(purrr)
+library(tibble)
+library(readr)
 library(lubridate)
 library(ggplot2)
 library(patchwork)
@@ -277,7 +282,7 @@ print_conclusion <- function(summary_stats) {
   cat("Observație: Verificarea unui procent mic (5%) este adesea insuficientă pentru evenimente foarte rare (p=0.001).\n")
 }
 
-# --- BLOCUL DE EXECUȚIE ---
+# BLOCUL DE EXECUȚIE
 
 # 1. Generăm un an exemplu pentru export și grafice de bază
 example_sim <- simulate_year(0.005, "adaptive")
